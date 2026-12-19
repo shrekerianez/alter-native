@@ -1,6 +1,6 @@
-/* AlterNative Stamp Manager Duo 0.3.0 */
-const CACHE='alternative-stamp-duo-v0.3.0';
-const SHELL=['./','./index.html','./styles.css?v=0.3.0','./app.js?v=0.3.0','./manifest.webmanifest','./assets/crest.svg','./assets/leather.webp','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-180.png','./assets/sample-blue.png','./assets/sample-red.png','./assets/sample-signature.png','./assets/demo.pdf'];
+/* AlterNative Stamp Manager Duo 0.4.0 */
+const CACHE='alternative-stamp-duo-v0.4.0';
+const SHELL=['./','./index.html','./styles.css?v=0.4.0','./app.js?v=0.4.0','./manifest.webmanifest','./assets/crest.svg','./assets/leather.webp','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-180.png','./assets/sample-blue.png','./assets/sample-red.png','./assets/sample-signature.png','./assets/demo.pdf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
